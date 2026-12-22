@@ -271,7 +271,7 @@ export function generateSmartWeeklyPlan({
       g.weeklySets += effectiveSets;
       g.exercisesCount += 1;
       totalWeeklySets += effectiveSets;
-      if ((ex.prioridad_derecha || 0) >= 1) {
+      if ((ex.prioridad_derecha || 0) === 2) {
         rightPrioritySets += effectiveSets;
       }
     }
