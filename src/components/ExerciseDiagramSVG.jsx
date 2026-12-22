@@ -16,27 +16,27 @@ import React from 'react';
  */
 
 const C = {
-  skin: '#F1F5F9',
-  skinMuted: '#94A3B8',
-  shirt: '#334155',
-  shirtStroke: '#CBD5E1',
+  skin: '#1E293B',
+  skinMuted: '#64748B',
+  shirt: '#0F172A',
+  shirtStroke: '#334155',
   shorts: '#0F766E',
-  shortsActive: '#10B981',
-  legBack: '#64748B',
-  legFront: '#F8FAFC',
-  shoeFront: '#38BDF8',
-  shoeBack: '#475569',
-  muscleGlow: '#10B981',
-  arrow: '#3B82F6',
+  shortsActive: '#059669',
+  legBack: '#94A3B8',
+  legFront: '#1E293B',
+  shoeFront: '#2563EB',
+  shoeBack: '#64748B',
+  muscleGlow: '#059669',
+  arrow: '#2563EB',
   ghost: '#94A3B8',
-  mat: '#1E293B',
-  matTop: '#334155',
+  mat: '#CBD5E1',
+  matTop: '#E2E8F0',
   wood: '#78716C',
-  trx: '#FACC15',
-  band: '#10B981',
-  ball: '#EAB308',
-  cushion: '#38BDF8',
-  towel: '#60A5FA'
+  trx: '#D97706',
+  band: '#059669',
+  ball: '#CA8A04',
+  cushion: '#0284C7',
+  towel: '#2563EB'
 };
 
 /** Dibuja una extremidad anatómica con grosor muscular realista */
@@ -990,7 +990,7 @@ export default function ExerciseDiagramSVG({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-slate-900 via-[#0F172A] to-slate-950 dark:border-slate-700/80 ${
+      className={`relative overflow-hidden rounded-2xl border border-slate-300 bg-slate-50 dark:border-slate-700 ${
         compact ? 'h-36' : 'h-48 sm:h-52'
       }`}
     >
@@ -1001,29 +1001,23 @@ export default function ExerciseDiagramSVG({
         aria-label={`${alt}. ${callout}`}
       >
         <title>{`${alt} — ${callout}`}</title>
-        <defs>
-          <radialGradient id="studioSpot" cx="50%" cy="35%" r="65%">
-            <stop offset="0%" stopColor="#1E293B" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#0F172A" stopOpacity="1" />
-          </radialGradient>
-        </defs>
-        <rect width="300" height="168" fill="url(#studioSpot)" />
-        {/* Referencias horizontales sutiles de altura */}
-        <line x1="16" y1="48" x2="284" y2="48" stroke="#1E293B" strokeWidth="1" />
-        <line x1="16" y1="98" x2="284" y2="98" stroke="#1E293B" strokeWidth="1" />
+        <rect width="300" height="168" fill="#F8FAFC" />
+        {/* Referencias horizontales limpias tipo lámina clínica */}
+        <line x1="16" y1="48" x2="284" y2="48" stroke="#E2E8F0" strokeWidth="1" />
+        <line x1="16" y1="98" x2="284" y2="98" stroke="#E2E8F0" strokeWidth="1" />
         {svg}
       </svg>
 
-      {/* Pie explicativo claro sobre la ilustración */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-slate-950/95 via-slate-950/80 to-transparent px-3 pb-1.5 pt-4 text-[10.5px]">
-        <span className="truncate font-semibold text-emerald-300">{callout}</span>
-        <span className="hidden shrink-0 items-center gap-2 text-[9.5px] text-slate-400 sm:inline-flex">
+      {/* Pie explicativo de alto contraste sobre lámina blanca */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 border-t border-slate-200 bg-white/95 px-3 py-1.5 text-[11px]">
+        <span className="truncate font-bold text-slate-900">{callout}</span>
+        <span className="hidden shrink-0 items-center gap-2 text-[10px] font-bold text-slate-700 sm:inline-flex">
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <span className="h-2 w-2 rounded-full bg-emerald-600" />
             Músculo
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-blue-400" />
+            <span className="h-2 w-2 rounded-full bg-blue-600" />
             Movimiento
           </span>
         </span>

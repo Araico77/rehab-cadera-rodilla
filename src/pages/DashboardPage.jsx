@@ -69,13 +69,13 @@ export default function DashboardPage({ onNavigate, onLaunchDay, onOpenExercise 
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               <Sparkles className="h-3.5 w-3.5" /> Programa personalizado · 6 meses
             </p>
-            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
               Hola, {state.profile.name}
             </h1>
-            <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-300">{startMsg}</p>
+            <p className="mt-1 max-w-2xl text-base text-slate-700 dark:text-slate-300">{startMsg}</p>
           </div>
 
           <button
@@ -223,15 +223,15 @@ export default function DashboardPage({ onNavigate, onLaunchDay, onOpenExercise 
         <button
           type="button"
           onClick={() => onNavigate('session20')}
-          className="glass-card group border-emerald-500/40 bg-gradient-to-br from-emerald-500/15 to-blue-500/10 p-5 text-left transition hover:border-emerald-500"
+          className="glass-card group border-emerald-700/50 bg-emerald-50 p-5 text-left transition hover:border-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/15"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-blue-500 text-white shadow-glow-emerald">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-700 to-blue-700 text-white shadow-glow-emerald dark:from-emerald-500 dark:to-blue-500">
             <Timer className="h-6 w-6" />
           </div>
-          <h3 className="mt-3 font-display text-base font-bold text-emerald-700 dark:text-emerald-300">
+          <h3 className="mt-3 font-display text-lg font-extrabold text-emerald-950 dark:text-emerald-300">
             Generar sesión de 20 min
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-sm text-slate-800 dark:text-slate-300">
             4 bloques estructurados (Movilidad → Activación → Fuerza → Descarga) listos para entrenar ya.
           </p>
         </button>
@@ -239,15 +239,15 @@ export default function DashboardPage({ onNavigate, onLaunchDay, onOpenExercise 
         <button
           type="button"
           onClick={() => onNavigate('gait')}
-          className="glass-card group p-5 text-left transition hover:border-emerald-500/50"
+          className="glass-card group p-5 text-left transition hover:border-emerald-700"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-500">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-400">
             <Footprints className="h-6 w-6" />
           </div>
-          <h3 className="mt-3 font-display text-base font-bold group-hover:text-emerald-500">
+          <h3 className="mt-3 font-display text-lg font-bold text-slate-950 group-hover:text-emerald-800 dark:text-white dark:group-hover:text-emerald-400">
             Reeducación de la marcha
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-400">
             Eje de cabeza, pasos cortos, transición talón-punta, tibial anterior y 4 mini-rutinas guiadas.
           </p>
         </button>
@@ -255,15 +255,15 @@ export default function DashboardPage({ onNavigate, onLaunchDay, onOpenExercise 
         <button
           type="button"
           onClick={() => onNavigate('library')}
-          className="glass-card group p-5 text-left transition hover:border-blue-500/50"
+          className="glass-card group p-5 text-left transition hover:border-blue-700"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-500">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-400">
             <BookOpen className="h-6 w-6" />
           </div>
-          <h3 className="mt-3 font-display text-base font-bold group-hover:text-blue-500">
+          <h3 className="mt-3 font-display text-lg font-bold text-slate-950 group-hover:text-blue-800 dark:text-white dark:group-hover:text-blue-400">
             Biblioteca ({TOTAL_EXERCISES} ejercicios)
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-400">
             Filtra por TRX, gomas/minibands, casa, pelota miofascial, fase, zona y tus favoritos.
           </p>
         </button>
@@ -271,15 +271,15 @@ export default function DashboardPage({ onNavigate, onLaunchDay, onOpenExercise 
         <button
           type="button"
           onClick={() => onNavigate('progress')}
-          className="glass-card group p-5 text-left transition hover:border-emerald-500/50"
+          className="glass-card group p-5 text-left transition hover:border-emerald-700"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 text-emerald-500">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-400">
             <Activity className="h-6 w-6" />
           </div>
-          <h3 className="mt-3 font-display text-base font-bold group-hover:text-emerald-500">
+          <h3 className="mt-3 font-display text-lg font-bold text-slate-950 group-hover:text-emerald-800 dark:text-white dark:group-hover:text-emerald-400">
             Evolución EVA e Insignias
           </h3>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-400">
             Visualiza tu curva de dolor en cadera y rodilla derecha, cumplimiento por fase y logros.
           </p>
         </button>

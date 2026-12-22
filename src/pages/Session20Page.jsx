@@ -28,9 +28,9 @@ function formatMinSec(sec) {
 }
 
 const BLOCK_STYLES = {
-  emerald: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  blue: 'border-blue-500/35 bg-blue-500/10 text-blue-700 dark:text-blue-300',
-  amber: 'border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+  emerald: 'border-emerald-700/35 bg-emerald-50 text-emerald-950 dark:border-emerald-500/35 dark:bg-emerald-500/10 dark:text-emerald-200',
+  blue: 'border-blue-700/35 bg-blue-50 text-blue-950 dark:border-blue-500/35 dark:bg-blue-500/10 dark:text-blue-200',
+  amber: 'border-amber-700/35 bg-amber-50 text-amber-950 dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-200'
 };
 
 const BAR_COLORS = {

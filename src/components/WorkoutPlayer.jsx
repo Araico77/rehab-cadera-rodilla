@@ -440,7 +440,7 @@ export default function WorkoutPlayer({
   return (
     <div
       ref={containerRef}
-      className={`space-y-4 ${isFullscreen ? 'min-h-screen overflow-y-auto bg-[#0F172A] p-4 sm:p-6' : ''}`}
+      className={`space-y-4 ${isFullscreen ? 'min-h-screen overflow-y-auto bg-white p-4 dark:bg-[#0F172A] sm:p-6' : ''}`}
     >
       {/* Modal EVA Pre-Sesión */}
       {preModalOpen && (

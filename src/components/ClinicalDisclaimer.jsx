@@ -9,21 +9,21 @@ export default function ClinicalDisclaimer({ compact = false }) {
     <aside
       role="note"
       aria-label="Aviso clínico de seguridad"
-      className={`rounded-2xl border border-amber-500/35 bg-amber-500/10 text-amber-950 dark:text-amber-100 ${
+      className={`rounded-2xl border border-amber-600/40 bg-amber-50 text-slate-950 dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-100 ${
         compact ? 'px-3.5 py-2.5 text-xs' : 'p-4 text-sm'
       }`}
     >
       <div className="flex items-start gap-3">
-        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />
         <div className="flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-semibold leading-snug">
+            <p className="font-bold leading-snug text-amber-950 dark:text-amber-200">
               Aviso clínico obligatorio · Seguridad articular
             </p>
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-500/15 dark:text-amber-300"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-amber-900 hover:bg-amber-200/70 dark:text-amber-300 dark:hover:bg-amber-500/15"
               aria-expanded={expanded}
             >
               {expanded ? 'Ocultar señales' : 'Señales de parada'}

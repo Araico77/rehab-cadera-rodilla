@@ -27,7 +27,8 @@ export const DEFAULT_STATE = {
     lastCompletedDate: null
   },
   preferences: {
-    theme: 'dark', // 'dark' | 'light'
+    theme: 'light', // 'light' (fondo blanco alto contraste por defecto) | 'dark'
+    themeVersion: 2,
     soundProfile: 'gym', // 'gym' | 'boxing' | 'mute'
     volume: 0.75,
     voiceEnabled: true,
@@ -77,6 +78,16 @@ export function mergeWithDefaults(candidate) {
   if (!candidate || typeof candidate !== 'object') {
     return structuredClone(DEFAULT_STATE);
   }
+  const mergedPrefs = {
+    ...DEFAULT_STATE.preferences,
+    ...(candidate.preferences || {})
+  };
+  // Migrar usuarios con la preferencia antigua (v1 dark) al nuevo tema blanco por defecto
+  if ((candidate.preferences?.themeVersion || 1) < 2) {
+    mergedPrefs.theme = 'light';
+    mergedPrefs.themeVersion = 2;
+  }
+
   return {
     ...structuredClone(DEFAULT_STATE),
     ...candidate,
@@ -88,10 +99,7 @@ export function mergeWithDefaults(candidate) {
       ...DEFAULT_STATE.streak,
       ...(candidate.streak || {})
     },
-    preferences: {
-      ...DEFAULT_STATE.preferences,
-      ...(candidate.preferences || {})
-    },
+    preferences: mergedPrefs,
     completedDays:
       candidate.completedDays && typeof candidate.completedDays === 'object'
         ? candidate.completedDays

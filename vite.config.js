@@ -31,8 +31,8 @@ export default defineConfig({
         short_name: 'RehabPro 180',
         description:
           'Programa de 6 meses (180 días) de rehabilitación de cadera y rodilla derechas y reeducación de la marcha para Rubén Araico.',
-        theme_color: '#0F172A',
-        background_color: '#0F172A',
+        theme_color: '#FFFFFF',
+        background_color: '#FFFFFF',
         display: 'standalone',
         orientation: 'portrait-primary',
         lang: 'es-ES',

@@ -76,25 +76,25 @@ export default function SettingsPage() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => updatePreferences({ theme: 'dark' })}
+            onClick={() => updatePreferences({ theme: 'light', themeVersion: 2 })}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold ${
-              preferences.theme === 'dark'
-                ? 'bg-emerald-500 text-slate-950'
-                : 'border border-slate-300 dark:border-slate-700'
+              preferences.theme === 'light'
+                ? 'bg-emerald-700 text-white'
+                : 'border border-slate-300 text-slate-800 dark:border-slate-700 dark:text-slate-200'
             }`}
           >
-            <Moon className="h-4 w-4" /> Modo oscuro
+            <Sun className="h-4 w-4" /> Fondo blanco
           </button>
           <button
             type="button"
-            onClick={() => updatePreferences({ theme: 'light' })}
+            onClick={() => updatePreferences({ theme: 'dark', themeVersion: 2 })}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold ${
-              preferences.theme === 'light'
-                ? 'bg-blue-500 text-white'
-                : 'border border-slate-300 dark:border-slate-700'
+              preferences.theme === 'dark'
+                ? 'bg-emerald-500 text-slate-950'
+                : 'border border-slate-300 text-slate-800 dark:border-slate-700 dark:text-slate-200'
             }`}
           >
-            <Sun className="h-4 w-4" /> Modo claro
+            <Moon className="h-4 w-4" /> Modo oscuro
           </button>
         </div>
       </section>

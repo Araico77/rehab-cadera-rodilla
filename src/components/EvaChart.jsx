@@ -64,14 +64,14 @@ export default function EvaChart({ evaLogs = [] }) {
               strokeDasharray={tick === 3 ? '5 4' : '2 4'}
               opacity={tick === 3 ? '0.85' : '0.45'}
             />
-            <text x={padX - 10} y={getY(tick) + 4} textAnchor="end" fontSize="10" fill="#94A3B8">
+            <text x={padX - 10} y={getY(tick) + 4} textAnchor="end" fontSize="10.5" fontWeight="700" fill="#475569">
               {tick}
             </text>
           </g>
         ))}
 
         {/* Etiqueta umbral */}
-        <text x={width - padX} y={thresholdY - 6} textAnchor="end" fontSize="10" fill="#10B981" fontWeight="600">
+        <text x={width - padX} y={thresholdY - 6} textAnchor="end" fontSize="10.5" fill="#047857" fontWeight="700">
           Umbral progresión (EVA ≤ 3)
         </text>
 
@@ -108,7 +108,7 @@ export default function EvaChart({ evaLogs = [] }) {
               <circle cx={x} cy={yKnee} r="4.5" fill="#3B82F6" stroke="#0F172A" strokeWidth="1.5">
                 <title>{`Día ${l.day} (${l.date}) · Rodilla post: ${l.postKnee}/10`}</title>
               </circle>
-              <text x={x} y={height - 4} textAnchor="middle" fontSize="9.5" fill="#94A3B8">
+              <text x={x} y={height - 4} textAnchor="middle" fontSize="10" fontWeight="700" fill="#475569">
                 D{l.day}
               </text>
             </g>
