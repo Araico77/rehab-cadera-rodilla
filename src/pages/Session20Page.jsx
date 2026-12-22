@@ -19,7 +19,7 @@ import {
   SESSION_20_GOALS,
   swapExerciseIn20MinSession
 } from '../lib/sessionGenerator.js';
-import ExerciseDiagramSVG from '../components/ExerciseDiagramSVG.jsx';
+import ExerciseFigure from '../components/ExerciseFigure.jsx';
 
 function formatMinSec(sec) {
   const m = Math.floor(sec / 60);
@@ -321,12 +321,7 @@ export default function Session20Page({ onLaunch20MinSession, onOpenExercise }) 
                 return (
                   <article key={ex.id} className="glass-card flex flex-col justify-between p-4">
                     <div>
-                      <ExerciseDiagramSVG
-                        poseKey={ex.poseBase}
-                        flecha={ex.pasos[1]?.flecha || 'up'}
-                        material={ex.materialDetalle || ex.material}
-                        alt={ex.nombre}
-                      />
+                      <ExerciseFigure exercise={ex} compact />
 
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold">
                         <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300">

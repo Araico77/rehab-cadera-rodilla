@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Activity,
   BookOpen,
+  BookOpenCheck,
   CalendarDays,
   DatabaseBackup,
   Download,
@@ -29,6 +30,7 @@ const NAV_ITEMS = [
   { id: 'workout', label: 'Entrenar', icon: PlayCircle },
   { id: 'calendar', label: '180 Días', icon: CalendarDays },
   { id: 'library', label: 'Ejercicios', icon: BookOpen },
+  { id: 'anatomy', label: 'Anatomía', icon: BookOpenCheck },
   { id: 'gait', label: 'Marcha', icon: Footprints },
   { id: 'progress', label: 'Progreso', icon: Activity }
 ];
@@ -280,12 +282,12 @@ export default function Layout({ activeTab, onNavigate, children }) {
         </div>
       )}
 
-      {/* Navegación inferior estilo app en móvil */}
+      {/* Navegación inferior estilo app en móvil (scroll horizontal fluido para 8 secciones) */}
       <nav
         aria-label="Navegación móvil"
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-300 bg-white px-1 pb-[env(safe-area-inset-bottom)] pt-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] dark:border-slate-800 dark:bg-[#0F172A]/95 lg:hidden"
       >
-        <div className="mx-auto grid max-w-xl grid-cols-7 gap-0.5">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-1 overflow-x-auto px-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -295,14 +297,14 @@ export default function Layout({ activeTab, onNavigate, children }) {
                 type="button"
                 onClick={() => onNavigate(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex min-h-[54px] flex-col items-center justify-center rounded-xl px-0.5 py-1 text-[11px] font-bold leading-tight transition ${
+                className={`flex min-h-[54px] min-w-[58px] flex-1 flex-col items-center justify-center rounded-xl px-1 py-1 text-[11px] font-bold leading-tight transition ${
                   isActive
                     ? 'bg-emerald-700 text-white dark:bg-emerald-500/20 dark:text-emerald-300'
                     : 'text-slate-800 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
                 }`}
               >
                 <Icon className={`h-5 w-5 ${isActive ? 'text-white dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'}`} />
-                <span className="mt-0.5 truncate">{item.label}</span>
+                <span className="mt-0.5 whitespace-nowrap">{item.label}</span>
               </button>
             );
           })}

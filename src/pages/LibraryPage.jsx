@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { BookOpen, Filter, Heart, Play, RotateCcw, Search } from 'lucide-react';
 import { useAppState } from '../hooks/useAppState.js';
 import { EXERCISES, IMPORTED_CATEGORIES, MATERIALES, TIPOS, TOTAL_EXERCISES, ZONAS } from '../data/exercises.js';
-import ExerciseDiagramSVG from '../components/ExerciseDiagramSVG.jsx';
+import ExerciseFigure from '../components/ExerciseFigure.jsx';
 
 const PAGE_SIZE = 24;
 
@@ -238,13 +238,7 @@ export default function LibraryPage({ onOpenExercise, onStartSingleExercise }) {
               <article key={ex.id} className="glass-card flex flex-col justify-between p-4">
                 <div>
                   <div className="relative">
-                    <ExerciseDiagramSVG
-                      poseKey={ex.poseBase}
-                      flecha={ex.pasos[1]?.flecha || 'up'}
-                      material={ex.material}
-                      alt={ex.nombre}
-                      compact
-                    />
+                    <ExerciseFigure exercise={ex} compact />
                     <button
                       type="button"
                       onClick={() => toggleFavorite(ex.id)}

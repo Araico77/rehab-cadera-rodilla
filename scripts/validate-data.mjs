@@ -8,6 +8,7 @@
 import { EXERCISES, EXERCISES_BY_ID, MATERIALES, TIPOS, ZONAS } from '../src/data/exercises.js';
 import { EVALUATION_DAYS, PLAN_180, TOTAL_DAYS } from '../src/data/plan.js';
 import { GAIT_MINI_ROUTINES, GAIT_PILLARS } from '../src/data/gait.js';
+import { GLOSSARY_BY_ID, GLOSSARY_ITEMS } from '../src/data/glossary.js';
 import { generateStructured20MinSession, SESSION_20_GOALS } from '../src/lib/sessionGenerator.js';
 
 const errors = [];
@@ -157,7 +158,56 @@ for (const goal of SESSION_20_GOALS) {
   }
 }
 
+// 7. Validación del Glosario Anatómico (>= 40 fichas) y detección de enlaces rotos en musculos[] e imagen
+assert(
+  GLOSSARY_ITEMS.length >= 40,
+  `El glosario anatómico debe tener al menos 40 fichas; encontradas: ${GLOSSARY_ITEMS.length}`
+);
+
+const glossaryIds = new Set();
+for (const g of GLOSSARY_ITEMS) {
+  assert(!glossaryIds.has(g.id), `ID duplicado en glosario: ${g.id}`);
+  glossaryIds.add(g.id);
+  for (const field of [
+    'nombreComun',
+    'nombreTecnico',
+    'nombreLatino',
+    'tipo',
+    'region',
+    'origen',
+    'insercion',
+    'funcion',
+    'relacionCaderaRodilla',
+    'senalesSobrecarga',
+    'datoCurioso'
+  ]) {
+    assert(Boolean(g[field] && String(g[field]).trim().length > 0), `Campo "${field}" vacío en glosario ${g.id}`);
+  }
+}
+
+let brokenMuscleLinks = 0;
+let missingImageFields = 0;
+
+for (const ex of EXERCISES) {
+  if (!ex.imagen || !ex.imagen.ruta || !ex.imagen.alt) {
+    missingImageFields += 1;
+    assert(false, `Campo "imagen" incompleto en ejercicio ${ex.id}`);
+  }
+  if (!Array.isArray(ex.musculos) || ex.musculos.length === 0) {
+    brokenMuscleLinks += 1;
+    assert(false, `Campo "musculos[]" vacío en ejercicio ${ex.id}`);
+  } else {
+    for (const mid of ex.musculos) {
+      if (!GLOSSARY_BY_ID[mid]) {
+        brokenMuscleLinks += 1;
+        assert(false, `Enlace roto en ${ex.id}: músculo/hueso "${mid}" no existe en src/data/glossary.js`);
+      }
+    }
+  }
+}
+
 // Resumen
+console.log(`Fichas glosario anatomía: ${GLOSSARY_ITEMS.length} (enlaces rotos: ${brokenMuscleLinks}, imágenes incompletas: ${missingImageFields})`);
 console.log(`Total ejercicios únicos : ${EXERCISES.length}`);
 console.log(`IDs únicos              : ${ids.size}`);
 console.log(`Nombres únicos          : ${names.size}`);

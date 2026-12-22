@@ -27,10 +27,14 @@ import {
 import ClinicalDisclaimer from '../components/ClinicalDisclaimer.jsx';
 import ProgressRing from '../components/ProgressRing.jsx';
 import EvaCheckInModal from '../components/EvaCheckInModal.jsx';
+import ProfessionalAvatar, { CoachBubble } from '../components/ProfessionalAvatar.jsx';
+import { TEAM_MEMBERS } from '../data/team.js';
+import { TOTAL_GLOSSARY_ITEMS } from '../data/glossary.js';
 
 export default function DashboardPage({ onNavigate, onLaunchDay, onOpenExercise }) {
   const { state, recordStandAloneEva } = useAppState();
   const [quickEvaOpen, setQuickEvaOpen] = useState(false);
+  const [rubenPose, setRubenPose] = useState('saludando');
 
   const todayPlan = PLAN_BY_DAY[state.currentDay] || PLAN_BY_DAY[1];
   const todayExercises = todayPlan.ejerciciosIds.map((id) => EXERCISES_BY_ID[id]).filter(Boolean);
@@ -65,17 +69,20 @@ export default function DashboardPage({ onNavigate, onLaunchDay, onOpenExercise 
         />
       )}
 
-      {/* Saludo y aviso clínico */}
+      {/* Saludo con avatar de Rubén y aviso clínico */}
       <section className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
-              <Sparkles className="h-3.5 w-3.5" /> Programa personalizado · 6 meses
-            </p>
-            <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-              Hola, {state.profile.name}
-            </h1>
-            <p className="mt-1 max-w-2xl text-base text-slate-700 dark:text-slate-300">{startMsg}</p>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <ProfessionalAvatar memberId="ruben-araico" pose="saludando" size="md" />
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
+                <Sparkles className="h-3.5 w-3.5" /> Programa personalizado · 6 meses
+              </p>
+              <h1 className="mt-0.5 font-display text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+                Hola, {state.profile.name}
+              </h1>
+              <p className="mt-0.5 max-w-2xl text-sm font-medium text-slate-700 dark:text-slate-300">{startMsg}</p>
+            </div>
           </div>
 
           <button
@@ -270,6 +277,22 @@ export default function DashboardPage({ onNavigate, onLaunchDay, onOpenExercise 
 
         <button
           type="button"
+          onClick={() => onNavigate('anatomy')}
+          className="glass-card group p-5 text-left transition hover:border-blue-700"
+        >
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-400">
+            <BookOpen className="h-6 w-6" />
+          </div>
+          <h3 className="mt-3 font-display text-lg font-bold text-slate-950 group-hover:text-blue-800 dark:text-white dark:group-hover:text-blue-400">
+            Anatomía ({TOTAL_GLOSSARY_ITEMS} fichas)
+          </h3>
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-400">
+            Mapa corporal interactivo, músculos, huesos, articulaciones, flashcards y mini test clínico.
+          </p>
+        </button>
+
+        <button
+          type="button"
           onClick={() => onNavigate('progress')}
           className="glass-card group p-5 text-left transition hover:border-emerald-700"
         >
@@ -283,6 +306,72 @@ export default function DashboardPage({ onNavigate, onLaunchDay, onOpenExercise 
             Visualiza tu curva de dolor en cadera y rodilla derecha, cumplimiento por fase y logros.
           </p>
         </button>
+      </section>
+
+      {/* Sección 11 · Equipo Profesional y Avatares de Rubén */}
+      <section className="glass-panel space-y-4 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
+              Acompañamiento visual y clínico
+            </p>
+            <h2 className="font-display text-xl font-extrabold text-slate-950 dark:text-white">
+              Equipo profesional y tu guía diaria
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {['saludando', 'demostrando', 'senalando', 'celebrando'].map((poseKey) => (
+              <button
+                key={poseKey}
+                type="button"
+                onClick={() => setRubenPose(poseKey)}
+                className={`rounded-xl px-2.5 py-1 text-xs font-bold capitalize transition ${
+                  rubenPose === poseKey
+                    ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950'
+                    : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                }`}
+              >
+                {poseKey}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <CoachBubble
+          memberId="ruben-araico"
+          pose={rubenPose}
+          title={`Rubén te recomienda (${rubenPose})`}
+        />
+
+        <div className="grid gap-3 md:grid-cols-3">
+          {TEAM_MEMBERS.map((member) => {
+            const firstPose = Object.keys(member.poses)[0];
+            return (
+              <div
+                key={member.id}
+                className="flex items-start gap-3 rounded-2xl border border-slate-300 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-800/60"
+              >
+                <ProfessionalAvatar
+                  memberId={member.id}
+                  pose={member.id === 'ruben-araico' ? rubenPose : firstPose}
+                  size="md"
+                />
+                <div className="min-w-0">
+                  <p className="font-display text-sm font-extrabold text-slate-950 dark:text-white">
+                    {member.nombre}
+                  </p>
+                  <p className="text-[11px] font-bold text-emerald-800 dark:text-emerald-400">
+                    {member.rol}
+                  </p>
+                  <p className="mt-1 text-xs leading-snug text-slate-700 dark:text-slate-300">
+                    {member.saludo}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </section>
     </div>
   );

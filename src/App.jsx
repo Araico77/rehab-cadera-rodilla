@@ -9,6 +9,7 @@ import Session20Page from './pages/Session20Page.jsx';
 import WorkoutPage from './pages/WorkoutPage.jsx';
 import CalendarPage from './pages/CalendarPage.jsx';
 import LibraryPage from './pages/LibraryPage.jsx';
+import GlossaryPage from './pages/GlossaryPage.jsx';
 import GaitPage from './pages/GaitPage.jsx';
 import ProgressPage from './pages/ProgressPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
@@ -19,6 +20,7 @@ const VALID_TABS = new Set([
   'workout',
   'calendar',
   'library',
+  'anatomy',
   'gait',
   'progress',
   'settings'
@@ -34,6 +36,13 @@ function AppShell() {
   const [activeTab, setActiveTab] = useState(() => getInitialTabFromHash());
   const [inspectedExercise, setInspectedExercise] = useState(null);
   const [customSession, setCustomSession] = useState(null);
+  const [selectedGlossaryId, setSelectedGlossaryId] = useState(null);
+
+  const handleOpenGlossaryItem = (glossaryId) => {
+    setInspectedExercise(null);
+    setSelectedGlossaryId(glossaryId);
+    navigate('anatomy');
+  };
 
   const navigate = (tab) => {
     const safeTab = VALID_TABS.has(tab) ? tab : 'dashboard';
@@ -135,6 +144,7 @@ function AppShell() {
           onClearCustomSession={() => setCustomSession(null)}
           onNavigate={navigate}
           onOpenExercise={setInspectedExercise}
+          onSelectMuscle={handleOpenGlossaryItem}
         />
       )}
 
@@ -149,6 +159,13 @@ function AppShell() {
         <LibraryPage
           onOpenExercise={setInspectedExercise}
           onStartSingleExercise={handleStartSingleExercise}
+        />
+      )}
+
+      {activeTab === 'anatomy' && (
+        <GlossaryPage
+          initialSelectedId={selectedGlossaryId}
+          onOpenExercise={setInspectedExercise}
         />
       )}
 
@@ -169,6 +186,7 @@ function AppShell() {
           isFavorite={state.favorites.includes(inspectedExercise.id)}
           onToggleFavorite={toggleFavorite}
           onStartSingle={handleStartSingleExercise}
+          onSelectMuscle={handleOpenGlossaryItem}
           onClose={() => setInspectedExercise(null)}
         />
       )}

@@ -12,13 +12,15 @@ import {
   ShieldCheck,
   X
 } from 'lucide-react';
-import ExerciseDiagramSVG from './ExerciseDiagramSVG.jsx';
+import ExerciseFigure from './ExerciseFigure.jsx';
+import MuscleChip from './MuscleChip.jsx';
 
 export default function ExerciseDetailModal({
   exercise,
   isFavorite = false,
   onToggleFavorite,
   onStartSingle,
+  onSelectMuscle,
   onClose
 }) {
   if (!exercise) return null;
@@ -117,32 +119,56 @@ export default function ExerciseDetailModal({
           </p>
         </div>
 
-        {/* Pasos numerados con diagramas SVG técnicos */}
+        {/* Atlas Anatómico Realista (Posición inicial/final, Vista frontal, Músculos y huesos, Correcta vs Error) */}
+        <div className="mt-4">
+          <ExerciseFigure exercise={exercise} onSelectMuscle={onSelectMuscle} />
+        </div>
+
+        {/* Enlaces cruzados al Glosario de Anatomía */}
+        {exercise.musculos && exercise.musculos.length > 0 && (
+          <div className="mt-4 rounded-2xl border border-slate-300 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              Músculos, huesos y articulaciones implicados (toca para abrir ficha anatómica)
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {(exercise.agonistas || []).map((id) => (
+                <MuscleChip key={`m-ag-${id}`} id={id} role="agonista" onSelect={onSelectMuscle} />
+              ))}
+              {(exercise.estabilizadores || []).map((id) => (
+                <MuscleChip key={`m-st-${id}`} id={id} role="estabilizador" onSelect={onSelectMuscle} />
+              ))}
+              {exercise.musculos
+                .filter(
+                  (id) =>
+                    !(exercise.agonistas || []).includes(id) &&
+                    !(exercise.estabilizadores || []).includes(id)
+                )
+                .map((id) => (
+                  <MuscleChip key={`m-ot-${id}`} id={id} role="default" onSelect={onSelectMuscle} />
+                ))}
+            </div>
+          </div>
+        )}
+
+        {/* Pasos numerados */}
         <div className="mt-5">
           <h3 className="font-display text-base font-bold">Ejecución paso a paso</h3>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {exercise.pasos.map((paso) => (
               <div
                 key={paso.numero}
-                className="flex flex-col rounded-2xl border border-slate-200/80 bg-white/80 p-3 dark:border-slate-700/70 dark:bg-slate-800/50"
+                className="flex flex-col rounded-2xl border border-slate-300 bg-white p-3.5 dark:border-slate-700/70 dark:bg-slate-800/50"
               >
-                <ExerciseDiagramSVG
-                  poseKey={paso.poseKey}
-                  flecha={paso.flecha}
-                  material={exercise.material}
-                  alt={paso.alt}
-                  compact
-                />
-                <div className="mt-2.5 flex-1">
-                  <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="flex-1">
+                  <p className="text-xs font-extrabold text-emerald-800 dark:text-emerald-400">
                     Paso {paso.numero} · {paso.titulo}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-800 dark:text-slate-300">
                     {paso.descripcion}
                   </p>
                 </div>
-                <p className="mt-2 truncate font-mono text-[10px] text-slate-400" title={paso.imagenOpcional}>
-                  Foto opcional: {paso.imagenOpcional}
+                <p className="mt-2 truncate font-mono text-[10px] text-slate-500" title={paso.imagenOpcional}>
+                  Ruta WebP: {paso.imagenOpcional}
                 </p>
               </div>
             ))}

@@ -10,6 +10,7 @@
  */
 
 import { normalizeImportedExercises, IMPORTED_CATEGORIES } from './importedExercisesAdapter.js';
+import { enrichExerciseWithAnatomy } from './anatomyMapper.js';
 
 export { IMPORTED_CATEGORIES };
 
@@ -4456,7 +4457,8 @@ const CORE_EXERCISES = buildExercisesDatabase().map((ex) => ({
 export const IMPORTED_EXERCISES = normalizeImportedExercises();
 
 // Base de datos unificada: 522 base clínica + 783 pack importado de Rubén = 1.305 ejercicios únicos
-export const EXERCISES = [...CORE_EXERCISES, ...IMPORTED_EXERCISES];
+// Cada ejercicio incluye campos enlazados `imagen` y `musculos[]` verificados contra src/data/glossary.js
+export const EXERCISES = [...CORE_EXERCISES, ...IMPORTED_EXERCISES].map(enrichExerciseWithAnatomy);
 
 export const EXERCISES_BY_ID = Object.fromEntries(EXERCISES.map((ex) => [ex.id, ex]));
 

@@ -21,7 +21,8 @@ import {
 } from 'lucide-react';
 import { useAppState } from '../hooks/useAppState.js';
 import { useWakeLock } from '../hooks/useWakeLock.js';
-import ExerciseDiagramSVG from './ExerciseDiagramSVG.jsx';
+import ExerciseFigure from './ExerciseFigure.jsx';
+import { CoachBubble } from './ProfessionalAvatar.jsx';
 import EvaCheckInModal from './EvaCheckInModal.jsx';
 import ConfettiBurst from './ConfettiBurst.jsx';
 import ExerciseDetailModal from './ExerciseDetailModal.jsx';
@@ -112,6 +113,7 @@ export default function WorkoutPlayer({
   xpReward = 120,
   exercises = [],
   isGaitRoutine = false,
+  onSelectMuscle,
   onExit,
   onCompleteNavigate
 }) {
@@ -399,11 +401,19 @@ export default function WorkoutPlayer({
       <>
         <ConfettiBurst active />
         <div className="glass-panel mx-auto max-w-xl p-6 text-center sm:p-8">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-500 to-blue-500 text-white shadow-glow-emerald">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-600 to-blue-600 text-white shadow-glow-emerald">
             <Award className="h-9 w-9" />
           </div>
           <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl">¡Sesión completada!</h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{summaryData.message}</p>
+          <div className="mt-4 text-left">
+            <CoachBubble
+              memberId="ruben-araico"
+              pose="celebrando"
+              title="¡Logro desbloqueado, Rubén!"
+              message={summaryData.message}
+              compact
+            />
+          </div>
 
           <div className="mt-6 grid grid-cols-3 gap-3">
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3">
@@ -470,6 +480,10 @@ export default function WorkoutPlayer({
           exercise={currentExercise}
           isFavorite={state.favorites.includes(currentExercise.id)}
           onToggleFavorite={toggleFavorite}
+          onSelectMuscle={(id) => {
+            setDetailModalOpen(false);
+            if (onSelectMuscle) onSelectMuscle(id);
+          }}
           onClose={() => setDetailModalOpen(false)}
         />
       )}
@@ -710,25 +724,23 @@ export default function WorkoutPlayer({
 
         {/* Panel derecho: Diagrama SVG, Pasos, Seguridad y Controles de Audio/Voz */}
         <div className="space-y-4 lg:col-span-5">
-          {/* Diagrama visual + paso activo */}
-          <div className="glass-card p-4">
-            <ExerciseDiagramSVG
-              poseKey={activeStep?.poseKey || currentExercise.poseBase}
-              flecha={activeStep?.flecha || 'up'}
-              material={currentExercise.material}
-              alt={activeStep?.alt || currentExercise.nombre}
+          {/* Atlas Anatómico Realista + pasos activos */}
+          <div className="space-y-3">
+            <ExerciseFigure
+              exercise={currentExercise}
+              onSelectMuscle={onSelectMuscle}
             />
-            <div className="mt-3 space-y-2">
+            <div className="glass-card p-3.5 space-y-2">
               {currentExercise.pasos.map((p, idx) => (
                 <div
                   key={p.numero}
                   className={`rounded-xl px-3 py-2 text-xs transition ${
                     idx === activeStepIdx
-                      ? 'border border-emerald-500/40 bg-emerald-500/10 text-slate-900 dark:text-white'
-                      : 'bg-slate-100/70 text-slate-600 dark:bg-slate-800/50 dark:text-slate-300'
+                      ? 'border border-emerald-700/40 bg-emerald-50 font-semibold text-slate-950 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-white'
+                      : 'bg-slate-50 text-slate-700 dark:bg-slate-800/50 dark:text-slate-300'
                   }`}
                 >
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="font-extrabold text-emerald-800 dark:text-emerald-400">
                     {p.numero}. {p.titulo}:
                   </span>{' '}
                   {p.descripcion}

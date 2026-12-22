@@ -100,3 +100,38 @@ public/img/ejercicio-<ID>-paso-<N>.webp
 ### 20. Reeducación de la marcha · Transición talón-punta (`ex-334` · paso 2)
 - **Archivo:** `public/img/ejercicio-ex-334-paso-2.webp`
 - **Prompt:** *Gait re-education clinical photo of a 50-year-old man walking in profile across a clean bright physiotherapy studio, tall upright head axis looking horizontally ahead, taking a short controlled stride with smooth heel-to-toe roll and natural arm swing, exact 90-degree side profile, crisp lighting highlighting ankle dorsiflexion and knee alignment.*
+
+
+---
+
+## Sección 11 · Prompts e Imágenes del Equipo Profesional y Atlas Anatómico (50 años)
+
+> **Autorización y revisión profesional:** Usa únicamente imágenes con autorización explícita de las personas representadas (o personajes editoriales originales sintéticos). Toda fotografía o ilustración generada mediante IA debe ser **revisada por un fisioterapeuta o médico** antes de publicarse para verificar la postura, alineación articular y ausencia de compensaciones.
+
+### Retratos del Equipo Profesional (ya generados e incluidos en `public/img/team/`)
+
+1. **Rubén Araico — Saludando (`public/img/team/ruben-saludando.jpg`)**
+   - **Alt:** *Ilustración semirrealista de Rubén Araico saludando con ropa deportiva.*
+   - **Prompt:** *Clean semi-realistic physiotherapy editorial illustration portrait (1:1) of a friendly fit 50-year-old Spanish man with short salt-and-pepper hair and warm confident smile, wearing a fitted dark charcoal athletic t-shirt with emerald green (#10B981) shoulder trim, waving hello in a bright minimalist studio with clean white-to-soft-emerald/blue gradient background, no text, no watermark.*
+
+2. **Rubén Araico — Demostrando equilibrio (`public/img/team/ruben-demostrando.jpg`)**
+   - **Alt:** *Ilustración semirrealista de Rubén Araico demostrando equilibrio unipodal controlado.*
+   - **Prompt:** *Clean semi-realistic physiotherapy editorial illustration portrait (1:1) of a fit 50-year-old Spanish man with short salt-and-pepper hair in dark charcoal athletic t-shirt with emerald (#10B981) trim and dark short compression tights, demonstrating controlled single-leg standing balance posture, bright white-to-soft-blue studio gradient, no text.*
+
+3. **Rubén Araico — Celebrando logro (`public/img/team/ruben-celebrando.jpg`)**
+   - **Alt:** *Ilustración semirrealista de Rubén Araico celebrando una sesión completada.*
+   - **Prompt:** *Clean semi-realistic physiotherapy editorial illustration portrait (1:1) of a friendly fit 50-year-old Spanish man with short salt-and-pepper hair in dark charcoal athletic t-shirt with emerald (#10B981) trim, smiling brightly and giving a positive thumbs-up against a clean white-to-soft-emerald/blue studio gradient, no text.*
+
+4. **Dra. Elena Vargas — Fisioterapeuta (`public/img/team/fisio-elena.jpg`)**
+   - **Alt:** *Ilustración semirrealista de la fisioterapeuta Elena Vargas señalando un diagrama clínico.*
+   - **Prompt:** *Clean semi-realistic editorial illustration portrait (1:1) of a welcoming female Spanish physiotherapist (~40 years old) wearing crisp white and navy-blue clinical polo with subtle emerald (#10B981) accent, holding a sleek medical tablet and gesturing toward an anatomy diagram, clean white-to-soft-blue gradient studio background, no text.*
+
+5. **Carlos Méndez — Especialista en Marcha (`public/img/team/coach-carlos.jpg`)**
+   - **Alt:** *Ilustración semirrealista del especialista en biomecánica de la marcha Carlos Méndez.*
+   - **Prompt:** *Clean semi-realistic editorial illustration portrait (1:1) of a friendly 45-year-old Spanish male gait biomechanics specialist in blue-and-white clinical athletic polo with emerald (#10B981) trim, demonstrating upright head-axis walking posture cue, bright white-to-soft-emerald/blue studio background, no text.*
+
+### Plantilla maestra para generar láminas anatómicas de 3 vistas (`public/img/ejercicio-<ID>-paso-<N>.webp`)
+
+> Sustituye `[EJERCICIO]`, `[ANGULO]` y `[MUSCULOS_AGONISTAS]` / `[ESTABILIZADORES]` para cada archivo `public/img/ejercicio-<ID>-paso-1.webp`, `paso-2.webp`, `paso-3.webp`:
+
+*Medical physiotherapy anatomy atlas illustration of a realistic 50-year-old adult man of normal athletic build wearing fitted dark charcoal athletic t-shirt and short neutral compression tights, performing [EJERCICIO]. Clean pure white studio background with soft even lighting. Side-by-side split panel showing Step 1 (Starting Position) on the left and Step 2 (End Position at [ANGULO]) on the right, with crisp blue (#3B82F6) directional movement arrows, subtle reference angle arc, semi-transparent anatomical overlay highlighting active agonist muscles ([MUSCULOS_AGONISTAS]) in vivid emerald green (#10B981), stabilizing muscles ([ESTABILIZADORES]) in electric blue (#3B82F6), and luminous target rings around the right hip and right knee. High clarity, realistic proportions, zero text artifacts.*

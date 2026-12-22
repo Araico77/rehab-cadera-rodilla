@@ -4,17 +4,14 @@ import { useAppState } from '../hooks/useAppState.js';
 import { PLAN_BY_DAY } from '../data/plan.js';
 import { EXERCISES_BY_ID } from '../data/exercises.js';
 import WorkoutPlayer from '../components/WorkoutPlayer.jsx';
-import ExerciseDiagramSVG from '../components/ExerciseDiagramSVG.jsx';
+import ExerciseFigure from '../components/ExerciseFigure.jsx';
 
-/**
- * Página del Entrenador en Vivo.
- * Permite revisar la lista de ejercicios de la sesión elegida o arrancar directamente el reproductor.
- */
 export default function WorkoutPage({
   customSession,
   onClearCustomSession,
   onNavigate,
-  onOpenExercise
+  onOpenExercise,
+  onSelectMuscle
 }) {
   const { state } = useAppState();
   const [playerActive, setPlayerActive] = useState(Boolean(customSession?.autoStart));
@@ -43,6 +40,7 @@ export default function WorkoutPage({
         xpReward={activeSession.xpReward}
         exercises={activeSession.exercises}
         isGaitRoutine={activeSession.isGaitRoutine}
+        onSelectMuscle={onSelectMuscle}
         onExit={() => {
           setPlayerActive(false);
           if (onClearCustomSession) onClearCustomSession();
@@ -104,13 +102,7 @@ export default function WorkoutPage({
         {activeSession.exercises.map((ex, idx) => (
           <div key={ex.id} className="glass-card flex flex-col justify-between p-4">
             <div>
-              <ExerciseDiagramSVG
-                poseKey={ex.poseBase}
-                flecha={ex.pasos[1]?.flecha || 'up'}
-                material={ex.material}
-                alt={ex.nombre}
-                compact
-              />
+              <ExerciseFigure exercise={ex} compact />
               <div className="mt-3 flex items-center justify-between gap-2 text-xs">
                 <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-bold text-emerald-600 dark:text-emerald-300">
                   #{idx + 1} · {ex.material}
