@@ -1,8 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
+  clearPreRestoreSnapshot,
   exportProgressToJson,
   importProgressFromJson,
+  inspectProgressBackup,
   loadAppState,
+  loadPreRestoreSnapshot,
   resetAppState,
   saveAppState
 } from '../lib/storage.js';
@@ -128,15 +131,35 @@ export function AppStateProvider({ children }) {
     }));
   }, []);
 
-  const exportJson = useCallback(() => exportProgressToJson(state), [state]);
+  const exportJson = useCallback(() => {
+    const { json, exportedAt } = exportProgressToJson(state);
+    setState((prev) => ({ ...prev, lastBackupAt: exportedAt }));
+    return json;
+  }, [state]);
 
-  const importJson = useCallback((jsonText) => {
-    const res = importProgressFromJson(jsonText);
-    if (res.ok) {
-      setState(res.state);
-    }
-    return res;
+  const previewBackup = useCallback((jsonText) => inspectProgressBackup(jsonText), []);
+
+  const importJson = useCallback(
+    (jsonText) => {
+      const res = importProgressFromJson(jsonText, state);
+      if (res.ok) {
+        setState(res.state);
+      }
+      return res;
+    },
+    [state]
+  );
+
+  const undoLastRestore = useCallback(() => {
+    const snap = loadPreRestoreSnapshot();
+    if (!snap) return { ok: false, error: 'No hay punto de restauración previo disponible.' };
+    saveAppState(snap.state);
+    setState(snap.state);
+    clearPreRestoreSnapshot();
+    return { ok: true, savedAt: snap.savedAt };
   }, []);
+
+  const hasRestoreSnapshot = useCallback(() => Boolean(loadPreRestoreSnapshot()), []);
 
   const resetAll = useCallback(() => {
     const fresh = resetAppState();
@@ -154,7 +177,10 @@ export function AppStateProvider({ children }) {
         logSessionCompletion,
         recordStandAloneEva,
         exportJson,
+        previewBackup,
         importJson,
+        undoLastRestore,
+        hasRestoreSnapshot,
         resetAll
       }
     },

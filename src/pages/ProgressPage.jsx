@@ -4,6 +4,7 @@ import { useAppState } from '../hooks/useAppState.js';
 import { PLAN_180, TOTAL_DAYS } from '../data/plan.js';
 import { computeBadges, evaluateWeeklyProgression, getLevelInfo } from '../lib/progression.js';
 import EvaChart from '../components/EvaChart.jsx';
+import BackupProgressCard from '../components/BackupProgressCard.jsx';
 
 export default function ProgressPage() {
   const { state } = useAppState();
@@ -72,6 +73,9 @@ export default function ProgressPage() {
           </p>
         </div>
       </section>
+
+      {/* Copia de seguridad y recuperación en JSON */}
+      <BackupProgressCard />
 
       {/* Gráfica EVA */}
       <section className="glass-panel p-5">

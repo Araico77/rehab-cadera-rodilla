@@ -3,6 +3,7 @@ import {
   Activity,
   BookOpen,
   CalendarDays,
+  DatabaseBackup,
   Download,
   Flame,
   Footprints,
@@ -20,6 +21,7 @@ import { useInstallPrompt } from '../hooks/useInstallPrompt.js';
 import { getPhaseForDay, TOTAL_DAYS } from '../data/plan.js';
 import { FASES_INFO } from '../data/exercises.js';
 import { getLevelInfo, POSTURAL_CUES } from '../lib/progression.js';
+import BackupProgressCard from './BackupProgressCard.jsx';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Inicio', icon: Home },
@@ -36,6 +38,7 @@ export default function Layout({ activeTab, onNavigate, children }) {
   const { canInstall, isInstalled, promptInstall } = useInstallPrompt();
   const [cueIndex, setCueIndex] = useState(0);
   const [installFeedback, setInstallFeedback] = useState('');
+  const [backupModalOpen, setBackupModalOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -183,6 +186,18 @@ export default function Layout({ activeTab, onNavigate, children }) {
                   <span>{state.streak.current} d</span>
                 </div>
 
+                {/* Botón rápido Copia de seguridad JSON */}
+                <button
+                  type="button"
+                  onClick={() => setBackupModalOpen(true)}
+                  aria-label="Abrir copia de seguridad y recuperación JSON"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-blue-700 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-950 transition hover:bg-blue-100 dark:border-blue-500/40 dark:bg-blue-500/15 dark:text-blue-200"
+                >
+                  <DatabaseBackup className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Copia JSON</span>
+                  <span className="sm:hidden">JSON</span>
+                </button>
+
                 {/* Botón Instalar app (PWA) */}
                 {!isInstalled && (
                   <button
@@ -250,6 +265,20 @@ export default function Layout({ activeTab, onNavigate, children }) {
           </main>
         </div>
       </div>
+
+      {/* Modal rápido de Copia de Seguridad y Recuperación JSON */}
+      {backupModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Copia de seguridad y recuperación JSON"
+        >
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto">
+            <BackupProgressCard onClose={() => setBackupModalOpen(false)} />
+          </div>
+        </div>
+      )}
 
       {/* Navegación inferior estilo app en móvil */}
       <nav
