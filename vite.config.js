@@ -16,6 +16,7 @@ export default defineConfig({
             if (id.includes('react') || id.includes('framer-motion')) return 'vendor';
           }
           if (id.includes('importedExercisesRaw')) return 'exercises-ruben-pack';
+          if (id.includes('fullBodyExpansion')) return 'exercises-fullbody';
           return undefined;
         }
       }

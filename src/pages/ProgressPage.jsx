@@ -5,8 +5,9 @@ import { PLAN_180, TOTAL_DAYS } from '../data/plan.js';
 import { computeBadges, evaluateWeeklyProgression, getLevelInfo } from '../lib/progression.js';
 import EvaChart from '../components/EvaChart.jsx';
 import BackupProgressCard from '../components/BackupProgressCard.jsx';
+import MuscleBalancePanel from '../components/MuscleBalancePanel.jsx';
 
-export default function ProgressPage() {
+export default function ProgressPage({ onLaunchWeeklySession }) {
   const { state } = useAppState();
   const completedIds = Object.keys(state.completedDays).map(Number);
   const completedCount = completedIds.length;
@@ -73,6 +74,9 @@ export default function ProgressPage() {
           </p>
         </div>
       </section>
+
+      {/* Balance Muscular y Rotación Inteligente ACSM */}
+      <MuscleBalancePanel onLaunchWeeklySession={onLaunchWeeklySession} />
 
       {/* Copia de seguridad y recuperación en JSON */}
       <BackupProgressCard />

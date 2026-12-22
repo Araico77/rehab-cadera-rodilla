@@ -9,9 +9,48 @@
  */
 
 import { GLOSSARY_BY_ID } from './glossary.js';
+import { EVIDENCE_BY_ID } from './evidence.js';
 
 function uniqueValidIds(list) {
   return [...new Set(list.filter((id) => Boolean(GLOSSARY_BY_ID[id])))];
+}
+
+function inferMuscleGroup(ex, text) {
+  if (ex.grupo) return ex.grupo;
+  if (ex.zona === 'marcha') {
+    if (text.includes('monster walk') || text.includes('lateral') || text.includes('pelv')) {
+      return 'cadera_gluteos';
+    }
+    return 'pantorrillas_pie';
+  }
+  if (ex.zona === 'rodilla') return 'piernas';
+  if (ex.zona === 'core') {
+    if (text.includes('remo') || text.includes('escapul')) return 'espalda';
+    return 'abdomen_core';
+  }
+  return 'cadera_gluteos';
+}
+
+function inferRightPriority(ex, grupo) {
+  if (typeof ex.prioridad_derecha === 'number') return ex.prioridad_derecha;
+  if (grupo === 'cadera_gluteos' || grupo === 'piernas') return 2;
+  if (grupo === 'pantorrillas_pie' || grupo === 'abdomen_core') return 1;
+  return 0;
+}
+
+function inferEvidenceSource(ex, grupo, text) {
+  if (ex.fuenteId && EVIDENCE_BY_ID[ex.fuenteId]) {
+    return EVIDENCE_BY_ID[ex.fuenteId];
+  }
+  if (ex.zona === 'marcha' || grupo === 'pantorrillas_pie') return EVIDENCE_BY_ID['teachmeanatomy-gait'];
+  if (grupo === 'espalda' || grupo === 'pecho' || grupo === 'hombros' || grupo === 'brazos') {
+    return EVIDENCE_BY_ID['acsm-2026'];
+  }
+  if (text.includes('glúteo medio') || text.includes('vmo') || text.includes('rótula') || text.includes('concha')) {
+    return EVIDENCE_BY_ID['jospt-hip-knee'];
+  }
+  if (ex.fase === 1) return EVIDENCE_BY_ID['arthritis-canada'];
+  return EVIDENCE_BY_ID['oarsi-oa'];
 }
 
 export function enrichExerciseWithAnatomy(ex) {
@@ -142,8 +181,17 @@ export function enrichExerciseWithAnatomy(ex) {
     tecnicaCorrecta = 'Columna neutra en 3 puntos empujando caderas atrás';
   }
 
+  const grupo = inferMuscleGroup(ex, text);
+  const prioridad_derecha = inferRightPriority(ex, grupo);
+  const sourceObj = inferEvidenceSource(ex, grupo, text);
+
   return {
     ...ex,
+    grupo,
+    prioridad_derecha,
+    rpeObjetivo: ex.rpeObjetivo || (ex.tipo === 'estiramiento' || ex.tipo === 'movilidad' ? 'RPE 3–5/10' : 'RPE 6–8/10'),
+    fuenteId: sourceObj.id,
+    fuente: sourceObj.citaCorta,
     musculos: finalMusculos,
     agonistas: finalAgonistas,
     estabilizadores: finalEstabilizadores,

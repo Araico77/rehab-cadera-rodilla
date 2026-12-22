@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { BookOpen, Filter, Heart, Play, RotateCcw, Search } from 'lucide-react';
 import { useAppState } from '../hooks/useAppState.js';
 import { EXERCISES, IMPORTED_CATEGORIES, MATERIALES, TIPOS, TOTAL_EXERCISES, ZONAS } from '../data/exercises.js';
+import { MUSCLE_GROUPS } from '../lib/planner.js';
 import ExerciseFigure from '../components/ExerciseFigure.jsx';
 
 const PAGE_SIZE = 24;
@@ -14,6 +15,7 @@ export default function LibraryPage({ onOpenExercise, onStartSingleExercise }) {
   const [tipo, setTipo] = useState('all');
   const [material, setMaterial] = useState('all');
   const [source, setSource] = useState('all');
+  const [grupo, setGrupo] = useState('all');
   const [catRuben, setCatRuben] = useState('all');
   const [onlyFavs, setOnlyFavs] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -26,15 +28,16 @@ export default function LibraryPage({ onOpenExercise, onStartSingleExercise }) {
       if (tipo !== 'all' && ex.tipo !== tipo) return false;
       if (material !== 'all' && ex.material !== material) return false;
       if (source !== 'all' && ex.source !== source) return false;
+      if (grupo !== 'all' && ex.grupo !== grupo) return false;
       if (catRuben !== 'all' && ex.categoriaRubenId !== catRuben) return false;
       if (onlyFavs && !state.favorites.includes(ex.id)) return false;
       if (q) {
-        const hay = `${ex.nombre} ${ex.objetivo} ${ex.material} ${ex.materialDetalle || ''} ${ex.categoriaRuben || ''} ${ex.musculosDiana.join(' ')} ${ex.id}`.toLowerCase();
+        const hay = `${ex.nombre} ${ex.objetivo} ${ex.material} ${ex.materialDetalle || ''} ${ex.categoriaRuben || ''} ${ex.fuente || ''} ${ex.musculosDiana.join(' ')} ${ex.id}`.toLowerCase();
         return hay.includes(q);
       }
       return true;
     });
-  }, [query, fase, zona, tipo, material, source, catRuben, onlyFavs, state.favorites]);
+  }, [query, fase, zona, tipo, material, source, grupo, catRuben, onlyFavs, state.favorites]);
 
   const resetFilters = () => {
     setQuery('');
@@ -43,6 +46,7 @@ export default function LibraryPage({ onOpenExercise, onStartSingleExercise }) {
     setTipo('all');
     setMaterial('all');
     setSource('all');
+    setGrupo('all');
     setCatRuben('all');
     setOnlyFavs(false);
     setVisibleCount(PAGE_SIZE);
@@ -167,8 +171,25 @@ export default function LibraryPage({ onOpenExercise, onStartSingleExercise }) {
           </select>
         </div>
 
-        {/* Filtros de colección importada de Rubén */}
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {/* Filtros por grupo muscular ACSM y colección */}
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <select
+            aria-label="Filtrar por grupo muscular ACSM"
+            value={grupo}
+            onChange={(e) => {
+              setGrupo(e.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          >
+            <option value="all">Grupo muscular: Todos (9)</option>
+            {MUSCLE_GROUPS.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.label}
+              </option>
+            ))}
+          </select>
+
           <select
             aria-label="Filtrar por colección"
             value={source}
@@ -179,8 +200,9 @@ export default function LibraryPage({ onOpenExercise, onStartSingleExercise }) {
             className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           >
             <option value="all">Colección: Todos ({TOTAL_EXERCISES})</option>
-            <option value="ruben-pack">Pack Rubén importado (783 ejercicios)</option>
-            <option value="base-clinica">Base clínica RehabPro (522 ejercicios)</option>
+            <option value="expansion-cuerpo-completo">Cuerpo completo ACSM (+513)</option>
+            <option value="ruben-pack">Pack Rubén importado (783)</option>
+            <option value="base-clinica">Base clínica RehabPro (522)</option>
           </select>
 
           <select
@@ -212,6 +234,7 @@ export default function LibraryPage({ onOpenExercise, onStartSingleExercise }) {
             tipo !== 'all' ||
             material !== 'all' ||
             source !== 'all' ||
+            grupo !== 'all' ||
             catRuben !== 'all' ||
             onlyFavs) && (
             <button

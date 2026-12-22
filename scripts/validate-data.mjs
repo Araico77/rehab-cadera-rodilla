@@ -7,8 +7,10 @@
 
 import { EXERCISES, EXERCISES_BY_ID, MATERIALES, TIPOS, ZONAS } from '../src/data/exercises.js';
 import { EVALUATION_DAYS, PLAN_180, TOTAL_DAYS } from '../src/data/plan.js';
-import { GAIT_MINI_ROUTINES, GAIT_PILLARS } from '../src/data/gait.js';
+import { GAIT_MINI_ROUTINES, GAIT_PILLARS, GAIT_STAGES } from '../src/data/gait.js';
 import { GLOSSARY_BY_ID, GLOSSARY_ITEMS } from '../src/data/glossary.js';
+import { EVIDENCE_BY_ID, EVIDENCE_SOURCES } from '../src/data/evidence.js';
+import { generateSmartWeeklyPlan, MUSCLE_GROUPS } from '../src/lib/planner.js';
 import { generateStructured20MinSession, SESSION_20_GOALS } from '../src/lib/sessionGenerator.js';
 
 const errors = [];
@@ -206,7 +208,57 @@ for (const ex of EXERCISES) {
   }
 }
 
+// 8. Validación Sección 14, 15 y 16: >= 800 ejercicios, >= 40 por grupo muscular, campo fuente y rotación ACSM
+assert(
+  EXERCISES.length >= 800,
+  `Se requieren al menos 800 ejercicios únicos tras la expansión; encontrados: ${EXERCISES.length}`
+);
+
+const byGroup = {};
+for (const g of MUSCLE_GROUPS) byGroup[g.id] = 0;
+
+for (const ex of EXERCISES) {
+  assert(Boolean(ex.grupo && byGroup[ex.grupo] !== undefined), `Grupo muscular inválido "${ex.grupo}" en ${ex.id}`);
+  byGroup[ex.grupo] += 1;
+  assert(
+    typeof ex.prioridad_derecha === 'number' && ex.prioridad_derecha >= 0 && ex.prioridad_derecha <= 2,
+    `prioridad_derecha inválida en ${ex.id}`
+  );
+  assert(Boolean(ex.fuente && ex.fuente.trim().length > 0), `Campo "fuente" vacío en ${ex.id}`);
+  assert(Boolean(ex.fuenteId && EVIDENCE_BY_ID[ex.fuenteId]), `fuenteId inválido en ${ex.id}`);
+}
+
+for (const g of MUSCLE_GROUPS) {
+  assert(
+    byGroup[g.id] >= 40,
+    `El grupo muscular "${g.id}" tiene solo ${byGroup[g.id]} ejercicios (mínimo requerido: 40)`
+  );
+}
+
+// Validación de etapas de la marcha (6 etapas y enlaces a músculos + ejercicios)
+assert(GAIT_STAGES.length === 6, `Se requieren 6 etapas del ciclo de marcha; encontradas: ${GAIT_STAGES.length}`);
+for (const st of GAIT_STAGES) {
+  assert(Boolean(EXERCISES_BY_ID[st.ejercicioId]), `Ejercicio inexistente en etapa marcha ${st.id}`);
+  for (const mId of st.musculosIds) {
+    assert(Boolean(GLOSSARY_BY_ID[mId]), `Enlace roto en etapa marcha ${st.id}: ${mId}`);
+  }
+}
+
+// Validación del planificador semanal inteligente ACSM
+const sampleWeek = generateSmartWeeklyPlan({ weekNumber: 1, phase: 2, weeklyAvgEva: 2 });
+assert(sampleWeek.sessions.length === 5, 'El patrón semanal A-E debe tener 5 sesiones');
+assert(
+  sampleWeek.balanceList.every((b) => b.sessionsCount >= 2),
+  'Todos los grupos principales deben trabajarse al menos 2 días/semana en el plan A-E'
+);
+const deloadWeek = generateSmartWeeklyPlan({ weekNumber: 4, phase: 2, weeklyAvgEva: 2 });
+assert(deloadWeek.isDeload && deloadWeek.totalWeeklySets < sampleWeek.totalWeeklySets, 'La 4.ª semana debe aplicar descarga (-30%)');
+assert(EVIDENCE_SOURCES.length >= 5, 'Faltan fuentes bibliográficas en evidence.js');
+
 // Resumen
+console.log('Por grupo muscular ACSM :', byGroup);
+console.log(`Prioridad derecha sem.  : ${sampleWeek.rightPriorityPct}% | Semana descarga (S4): ${deloadWeek.totalWeeklySets} vs ${sampleWeek.totalWeeklySets} series`);
+console.log(`Fuentes científicas     : ${EVIDENCE_SOURCES.length} | Etapas marcha: ${GAIT_STAGES.length}`);
 console.log(`Fichas glosario anatomía: ${GLOSSARY_ITEMS.length} (enlaces rotos: ${brokenMuscleLinks}, imágenes incompletas: ${missingImageFields})`);
 console.log(`Total ejercicios únicos : ${EXERCISES.length}`);
 console.log(`IDs únicos              : ${ids.size}`);

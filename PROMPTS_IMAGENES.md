@@ -135,3 +135,34 @@ public/img/ejercicio-<ID>-paso-<N>.webp
 > Sustituye `[EJERCICIO]`, `[ANGULO]` y `[MUSCULOS_AGONISTAS]` / `[ESTABILIZADORES]` para cada archivo `public/img/ejercicio-<ID>-paso-1.webp`, `paso-2.webp`, `paso-3.webp`:
 
 *Medical physiotherapy anatomy atlas illustration of a realistic 50-year-old adult man of normal athletic build wearing fitted dark charcoal athletic t-shirt and short neutral compression tights, performing [EJERCICIO]. Clean pure white studio background with soft even lighting. Side-by-side split panel showing Step 1 (Starting Position) on the left and Step 2 (End Position at [ANGULO]) on the right, with crisp blue (#3B82F6) directional movement arrows, subtle reference angle arc, semi-transparent anatomical overlay highlighting active agonist muscles ([MUSCULOS_AGONISTAS]) in vivid emerald green (#10B981), stabilizing muscles ([ESTABILIZADORES]) in electric blue (#3B82F6), and luminous target rings around the right hip and right knee. High clarity, realistic proportions, zero text artifacts.*
+
+
+---
+
+## Sección 13 · Prompts de Imágenes Realistas para las 6 Etapas de la Marcha (`public/img/marcha/etapa-N.webp`)
+
+> **Revisión clínica obligatoria:** cada fotografía o ilustración generada con IA debe ser revisada por un fisioterapeuta antes de publicarse para validar la posición del talón, arco plantar, alineación de rodilla y pelvis.
+
+1. **Etapa 1 · Contacto inicial / Talón (`public/img/marcha/etapa-1.webp`)**
+   - **Alt:** *Hombre adulto de 50 años descalzo en vista lateral completa durante el contacto inicial de talón (0-2%) con zoom circular del pie y tobillo.*
+   - **Prompt:** *Medical gait biomechanics studio illustration, camera at hip height, exact 90-degree lateral full-body view of a realistic 50-year-old Spanish man of normal build, barefoot, wearing fitted dark charcoal athletic t-shirt and short neutral compression tights on a pure white background with soft studio lighting. Right heel touching the ground gently with forefoot slightly lifted (initial contact 0-2%), slight 5-degree knee softening, right side marked with subtle emerald (#10B981) ring. Inset circular zoom of the bare right foot and ankle highlighting heel ground contact in green (#10B981) and plantar arch in blue (#3B82F6), clean directional arrow.*
+
+2. **Etapa 2 · Respuesta a la carga / Pie plano (`public/img/marcha/etapa-2.webp`)**
+   - **Alt:** *Hombre de 50 años descalzo en respuesta a la carga con pie plano amortiguando el peso (2-12%) y zoom circular del arco plantar.*
+   - **Prompt:** *Medical gait biomechanics studio illustration, hip-height 90-degree lateral full-body view of the same 50-year-old barefoot man in fitted charcoal sportswear, pure white background. Right foot rolling flat onto the floor absorbing body weight (loading response 2-12%), right knee softly bent 15 degrees. Circular inset zoom of bare right foot showing full heel-to-forefoot ground contact in emerald green (#10B981) and supported plantar arch in blue (#3B82F6).*
+
+3. **Etapa 3 · Apoyo medio (`public/img/marcha/etapa-3.webp`)**
+   - **Alt:** *Hombre de 50 años descalzo en apoyo medio monopodal (12-31%) con pelvis horizontal y zoom circular del pie completo apoyado.*
+   - **Prompt:** *Medical gait biomechanics studio illustration, hip-height lateral full-body view of the same 50-year-old barefoot man balancing smoothly over the right leg (mid-stance 12-31%), upright head axis looking ahead, level pelvis, left foot swinging past. Circular inset zoom of right bare foot showing active tripod contact in emerald green (#10B981) and elevated arch in blue (#3B82F6).*
+
+4. **Etapa 4 · Apoyo final / Talón despegado (`public/img/marcha/etapa-4.webp`)**
+   - **Alt:** *Hombre de 50 años descalzo en apoyo final con talón despegado (31-50%) y zoom circular mostrando carga en la bola del pie.*
+   - **Prompt:** *Medical gait biomechanics studio illustration, hip-height lateral full-body view of the same 50-year-old barefoot man during terminal stance (31-50%), right leg extending cleanly behind the body with heel rising off the floor. Circular inset zoom of bare right foot highlighting forefoot/ball contact in emerald green (#10B981) and taut arch in blue (#3B82F6).*
+
+5. **Etapa 5 · Pre-oscilación / Despegue de dedos (`public/img/marcha/etapa-5.webp`)**
+   - **Alt:** *Hombre de 50 años descalzo en pre-oscilación despegando los dedos (50-60%) con zoom circular del empuje del dedo gordo.*
+   - **Prompt:** *Medical gait biomechanics studio illustration, hip-height lateral full-body view of the same 50-year-old barefoot man in pre-swing toe-off (50-60%), pushing off gently through the right big toe as weight transfers forward to the left foot. Circular inset zoom of bare right foot highlighting big-toe push-off zone in emerald green (#10B981) and ankle plantarflexion arrow in blue (#3B82F6).*
+
+6. **Etapa 6 · Oscilación (`public/img/marcha/etapa-6.webp`)**
+   - **Alt:** *Hombre de 50 años descalzo en fase de oscilación aérea (60-100%) con zoom circular del tobillo en dorsiflexión.*
+   - **Prompt:** *Medical gait biomechanics studio illustration, hip-height lateral full-body view of the same 50-year-old barefoot man during swing phase (60-100%), right leg swinging cleanly forward in mid-air with ankle dorsiflexed and toes clearly lifted off the floor. Circular inset zoom of bare right foot showing lifted toes and forward direction arrow in blue (#3B82F6).*

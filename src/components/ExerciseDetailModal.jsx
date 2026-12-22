@@ -117,6 +117,11 @@ export default function ExerciseDetailModal({
           <p className="text-xs text-slate-600 dark:text-slate-400">
             <strong>Bilateralidad:</strong> {exercise.indicacionBilateral}
           </p>
+          {exercise.fuente && (
+            <p className="text-xs font-semibold text-blue-800 dark:text-blue-400">
+              <strong>Fuente clínica:</strong> {exercise.fuente} {exercise.rpeObjetivo ? `· ${exercise.rpeObjetivo}` : ''}
+            </p>
+          )}
         </div>
 
         {/* Atlas Anatómico Realista (Posición inicial/final, Vista frontal, Músculos y huesos, Correcta vs Error) */}

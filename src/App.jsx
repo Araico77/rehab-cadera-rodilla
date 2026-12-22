@@ -12,6 +12,7 @@ import LibraryPage from './pages/LibraryPage.jsx';
 import GlossaryPage from './pages/GlossaryPage.jsx';
 import GaitPage from './pages/GaitPage.jsx';
 import ProgressPage from './pages/ProgressPage.jsx';
+import EvidencePage from './pages/EvidencePage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 
 const VALID_TABS = new Set([
@@ -23,6 +24,7 @@ const VALID_TABS = new Set([
   'anatomy',
   'gait',
   'progress',
+  'evidence',
   'settings'
 ]);
 
@@ -86,6 +88,21 @@ function AppShell() {
       isGaitRoutine: session20.goalId === 'marcha',
       autoStart: true,
       exercises: session20.exercises
+    });
+    navigate('workout');
+  };
+
+  const handleLaunchWeeklySession = (session, phase) => {
+    setCustomSession({
+      title: `${session.diaLabel} · ${session.titulo}`,
+      subtitle: `${session.foco} (${session.rpe})`,
+      dayNumber: null,
+      phase: phase || 1,
+      duracionMin: session.duracionMin,
+      xpReward: 150,
+      isGaitRoutine: false,
+      autoStart: false,
+      exercises: session.exercises
     });
     navigate('workout');
   };
@@ -173,10 +190,15 @@ function AppShell() {
         <GaitPage
           onStartGaitRoutine={handleStartGaitRoutine}
           onOpenExercise={setInspectedExercise}
+          onSelectMuscle={handleOpenGlossaryItem}
         />
       )}
 
-      {activeTab === 'progress' && <ProgressPage />}
+      {activeTab === 'progress' && (
+        <ProgressPage onLaunchWeeklySession={handleLaunchWeeklySession} />
+      )}
+
+      {activeTab === 'evidence' && <EvidencePage />}
 
       {activeTab === 'settings' && <SettingsPage />}
 

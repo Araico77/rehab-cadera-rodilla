@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Activity,
+  BookMarked,
   BookOpen,
   BookOpenCheck,
   CalendarDays,
@@ -32,7 +33,8 @@ const NAV_ITEMS = [
   { id: 'library', label: 'Ejercicios', icon: BookOpen },
   { id: 'anatomy', label: 'Anatomía', icon: BookOpenCheck },
   { id: 'gait', label: 'Marcha', icon: Footprints },
-  { id: 'progress', label: 'Progreso', icon: Activity }
+  { id: 'progress', label: 'Progreso', icon: Activity },
+  { id: 'evidence', label: 'Fuentes', icon: BookMarked }
 ];
 
 export default function Layout({ activeTab, onNavigate, children }) {
